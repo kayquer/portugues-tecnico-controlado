@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Português Técnico Controlado (PTC): instalar a skill no Claude, ChatGPT e Cursor</title>
-<meta name="description" content="Skill gratuita que reescreve texto técnico em português do Brasil para ter uma leitura só. 9 regras inspiradas no ASD-STE100, 3 níveis de rigor e modo bilíngue EN/PT. Instale no Claude Code, Claude.ai, ChatGPT, Perplexity, Cursor, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes e Gemini CLI.">
+<title>Português Técnico Controlado (PTC): skill de redação técnica</title>
+<meta name="description" content="Skill gratuita que reescreve texto técnico em português do Brasil para ter uma leitura só: 9 regras, 3 níveis e modo EN/PT. Para Claude, ChatGPT e Cursor.">
 <link rel="canonical" href="https://kayquer.github.io/portugues-tecnico-controlado/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,22 +16,9 @@
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Português Técnico Controlado",
-  "alternateName": "PTC",
-  "description": "Skill de agente de IA que reescreve texto técnico em português do Brasil para ter uma leitura só, com 9 regras inspiradas no ASD-STE100, 3 níveis de rigor e modo bilíngue EN/PT.",
-  "url": "https://kayquer.github.io/portugues-tecnico-controlado/",
-  "codeRepository": "https://github.com/kayquer/portugues-tecnico-controlado",
-  "version": "{{VERSAO}}",
-  "inLanguage": "pt-BR",
-  "license": "https://opensource.org/licenses/MIT",
-  "isAccessibleForFree": true,
-  "keywords": "linguagem controlada, português técnico, redação técnica, ASD-STE100, Simplified Technical English, Claude Code, skill",
-  "author": {"@type": "Person", "name": "Kayque", "url": "https://github.com/kayquer"}
-}
+{{JSONLD}}
 </script>
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a5c4a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -100,6 +87,10 @@ table{width:100%; border-collapse:collapse; font-size:.875rem; margin-top:.5rem}
 th,td{text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--linha); vertical-align:top}
 th{color:var(--fraco); font-weight:600; font-size:.8125rem}
 .rolagem{overflow-x:auto}
+th[scope=row]{white-space:nowrap}
+img.demo{display:block; width:100%; height:auto; border-radius:var(--raio); margin:1rem 0}
+.faq h3{font-size:1rem; margin:1.5rem 0 .35rem}
+.faq p{margin:0; max-width:44rem}
 footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--linha);
        color:var(--fraco); font-size:.875rem}
 </style>
@@ -109,9 +100,11 @@ footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--linha);
 
 <header>
   <h1>Português Técnico Controlado</h1>
-  <p class="sub">Reescreve texto técnico em português do Brasil para que ele tenha uma leitura só.
-  Tira sujeito oculto, <code>-se</code> apassivador, modal que é obrigação e probabilidade ao mesmo
-  tempo, e escopo decidido por vírgula. Funciona em qualquer agente — escolha o seu abaixo.</p>
+  <p class="sub">O Português Técnico Controlado (PTC) é uma skill gratuita de agente de IA que
+  reescreve texto técnico em português do Brasil para que ele tenha uma leitura só. Tira sujeito
+  oculto, <code>-se</code> apassivador, modal que é obrigação e probabilidade ao mesmo tempo, e
+  escopo decidido por vírgula. São <a href="#regras">9 regras</a> inspiradas no ASD-STE100, 3 níveis
+  de rigor e modo bilíngue EN/PT. Funciona em 11 agentes; escolha o seu abaixo.</p>
   <div class="meta">
     <span class="tag">v{{VERSAO}}</span>
     <a href="https://github.com/kayquer/portugues-tecnico-controlado">
@@ -248,6 +241,29 @@ texto na segunda. Funciona igual, só não sobrevive à próxima conversa.</p>
 
 <p class="nota">O modo bilíngue EN/PT só existe na versão completa: o pipeline tem ordem obrigatória
 e não sobrevive ao corte.</p>
+
+<h2 id="antes-e-depois">Antes e depois</h2>
+<p>Um parágrafo de runbook no nível <code>estrito</code>. Cada trecho ambíguo é riscado e vira a
+forma com uma leitura só; no fim, a sequência vira passos numerados.</p>
+<img class="demo" src="assets/antes-depois.gif" width="960" height="480" loading="lazy"
+  alt="Animação: deve-se verificar os logs vira verifique os logs (PTC-1); Realize a validação da integridade vira Valide a integridade (PTC-4); o gerúndio garantindo que cada backup não passe de 1.5 GB vira o passo Confirme que cada backup ocupa no máximo 1,5 GB (PTC-2); o mesmo deve ser reportado vira informe o erro (PTC-1). Palavras por frase caem de 12,3 para 7,5.">
+<p class="nota">Mais três exemplos, com a tabela de cada violação, estão no
+<a href="https://github.com/kayquer/portugues-tecnico-controlado#antes-e-depois">README</a>.</p>
+
+<h2 id="regras">As 9 regras</h2>
+<p>PTC-1 a PTC-5 tratam de desambiguação; PTC-6 a PTC-8, de consistência; a PTC-9 corta ruído de
+texto gerado por IA.</p>
+<div class="rolagem">
+<table>
+  <tr><th scope="col">Regra</th><th scope="col">Nome</th><th scope="col">Resumo</th></tr>
+{{REGRAS}}
+</table>
+</div>
+
+<h2 id="perguntas">Perguntas frequentes</h2>
+<div class="faq">
+{{FAQ}}
+</div>
 
 <footer>
   MIT · <a href="https://github.com/kayquer/portugues-tecnico-controlado">kayquer/portugues-tecnico-controlado</a> ·

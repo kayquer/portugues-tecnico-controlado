@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se usar o PTC num trabalho, cite assim."
+type: software
+title: "Português Técnico Controlado (PTC)"
+abstract: >-
+  Skill de agente de IA que reescreve texto técnico em português do Brasil para
+  ter uma leitura só. 9 regras próprias inspiradas no ASD-STE100, 3 níveis de
+  rigor e modo bilíngue EN/PT.
+authors:
+  - given-names: Kayque
+    family-names: Rotondo
+    website: "https://github.com/kayquer"
+repository-code: "https://github.com/kayquer/portugues-tecnico-controlado"
+url: "https://kayquer.github.io/portugues-tecnico-controlado/"
+license: MIT
+keywords:
+  - linguagem controlada
+  - português técnico
+  - redação técnica
+  - ASD-STE100
+  - Simplified Technical English
+  - agent skills

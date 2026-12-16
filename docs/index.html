@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Português Técnico Controlado (PTC): instalar a skill no Claude, ChatGPT e Cursor</title>
-<meta name="description" content="Skill gratuita que reescreve texto técnico em português do Brasil para ter uma leitura só. 9 regras inspiradas no ASD-STE100, 3 níveis de rigor e modo bilíngue EN/PT. Instale no Claude Code, Claude.ai, ChatGPT, Perplexity, Cursor, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes e Gemini CLI.">
+<title>Português Técnico Controlado (PTC): skill de redação técnica</title>
+<meta name="description" content="Skill gratuita que reescreve texto técnico em português do Brasil para ter uma leitura só: 9 regras, 3 níveis e modo EN/PT. Para Claude, ChatGPT e Cursor.">
 <link rel="canonical" href="https://kayquer.github.io/portugues-tecnico-controlado/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -17,21 +17,167 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Português Técnico Controlado",
-  "alternateName": "PTC",
-  "description": "Skill de agente de IA que reescreve texto técnico em português do Brasil para ter uma leitura só, com 9 regras inspiradas no ASD-STE100, 3 níveis de rigor e modo bilíngue EN/PT.",
-  "url": "https://kayquer.github.io/portugues-tecnico-controlado/",
-  "codeRepository": "https://github.com/kayquer/portugues-tecnico-controlado",
-  "version": "1.3.0",
-  "inLanguage": "pt-BR",
-  "license": "https://opensource.org/licenses/MIT",
-  "isAccessibleForFree": true,
-  "keywords": "linguagem controlada, português técnico, redação técnica, ASD-STE100, Simplified Technical English, Claude Code, skill",
-  "author": {"@type": "Person", "name": "Kayque", "url": "https://github.com/kayquer"}
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://kayquer.github.io/portugues-tecnico-controlado/#skill",
+   "name": "Português Técnico Controlado",
+   "alternateName": "PTC",
+   "description": "Skill de agente de IA que reescreve texto técnico em português do Brasil para ter uma leitura só, com 9 regras inspiradas no ASD-STE100, 3 níveis de rigor e modo bilíngue EN/PT.",
+   "url": "https://kayquer.github.io/portugues-tecnico-controlado/",
+   "codeRepository": "https://github.com/kayquer/portugues-tecnico-controlado",
+   "version": "1.3.0",
+   "programmingLanguage": "Markdown",
+   "inLanguage": "pt-BR",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "keywords": "linguagem controlada, português técnico, redação técnica, ASD-STE100, Simplified Technical English, Claude Code, agent skill",
+   "isBasedOn": {
+    "@type": "CreativeWork",
+    "name": "ASD-STE100 Simplified Technical English",
+    "url": "https://www.asd-ste100.org/"
+   },
+   "author": {
+    "@id": "https://kayquer.github.io/portugues-tecnico-controlado/#autor"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://kayquer.github.io/portugues-tecnico-controlado/#autor",
+   "name": "Kayque Rotondo",
+   "url": "https://github.com/kayquer",
+   "sameAs": [
+    "https://github.com/kayquer"
+   ]
+  },
+  {
+   "@type": "DefinedTermSet",
+   "@id": "https://kayquer.github.io/portugues-tecnico-controlado/#regras",
+   "name": "As 9 regras do PTC",
+   "hasDefinedTerm": [
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-1",
+     "name": "Quem faz, aparece",
+     "description": "Sujeito explícito. Sem “-se” apassivador, sem “o mesmo”, sem clítico de 3ª pessoa."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-2",
+     "name": "Uma proposição por frase, uma forma verbal",
+     "description": "Imperativo para instrução, presente 3ª pessoa para comportamento. Sem gerúndio conector."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-3",
+     "name": "Modalidade e quantidade explícitas",
+     "description": "“deve” = obrigação. Probabilidade nunca por modal. Quantificador vago vira o número da fonte, ou “[a confirmar]”."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-4",
+     "name": "Verbo pleno, não verbo-suporte",
+     "description": "“realizar a validação” → “validar”."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-5",
+     "name": "Sintaxe plana",
+     "description": "Adjetivo pós-nominal. Cadeia de “de” ≤ 2. Nada entre verbo e objeto."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-6",
+     "name": "Termos congelados, variante BR",
+     "description": "Um conceito, um termo. Fixa o português brasileiro."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-7",
+     "name": "Formato de número, data e unidade",
+     "description": "Vírgula decimal em PT. Datas em ISO 8601 nos dois idiomas."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-8",
+     "name": "Ortografia PT-BR vigente",
+     "description": "Acordo de 1990, obrigatório no Brasil desde 2016-01-01."
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "PTC-9",
+     "name": "Sem ruído de texto gerado",
+     "description": "Sem “Claro!”, “Espero ter ajudado”, “Além disso” de enchimento, “robusto” sem critério, “estudos mostram” sem fonte."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kayquer.github.io/portugues-tecnico-controlado/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O PTC é uma tradução do ASD-STE100 (Simplified Technical English)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. As 9 regras foram escritas para o português. Metade das regras do STE fica vazia em português, e o maior problema do português, o sujeito nulo, não aparece no STE. Ver Por que não é o STE traduzido."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Existe uma norma de português técnico simplificado?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Não há \"Simplified Technical Portuguese\" da ASD, da ABNT nem da ABRAT. O PTC aplica o princípio da linguagem controlada ao português e não implementa uma norma."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Para que tipo de texto serve?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Runbook, procedimento, tutorial, documentação de sistema, comunicado interno e instrução para agente de IA. Não serve para texto criativo nem copy de marketing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Em quais ferramentas funciona?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, Cursor, Gemini CLI, ChatGPT e Perplexity. A página de instalação tem o passo de cada uma."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Precisa instalar alguma dependência?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. A skill é Markdown: nenhum pacote, nenhuma outra skill, nenhuma chamada de rede. Python só entra no harness de testes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Qual a diferença para o deai-text?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O PTC deixa texto técnico com uma leitura só. O deai-text remove padrões de escrita de IA de qualquer texto. A PTC-9 adapta o catálogo do deai-text para texto técnico."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Qual a diferença para skills de STE em português, como a ste-pt e a dont-speak-alien?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Elas aplicam o STE, que é uma norma do inglês. A ste-pt traduz o texto para o inglês, aplica a skill “ste” e traduz o resultado de volta. A dont-speak-alien reescreve o texto em STE e depois o traduz para o português. O PTC trabalha direto no português, com regras para problemas que o inglês não tem, como o sujeito oculto e o “-se” apassivador."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a5c4a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -100,6 +246,10 @@ table{width:100%; border-collapse:collapse; font-size:.875rem; margin-top:.5rem}
 th,td{text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--linha); vertical-align:top}
 th{color:var(--fraco); font-weight:600; font-size:.8125rem}
 .rolagem{overflow-x:auto}
+th[scope=row]{white-space:nowrap}
+img.demo{display:block; width:100%; height:auto; border-radius:var(--raio); margin:1rem 0}
+.faq h3{font-size:1rem; margin:1.5rem 0 .35rem}
+.faq p{margin:0; max-width:44rem}
 footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--linha);
        color:var(--fraco); font-size:.875rem}
 </style>
@@ -109,9 +259,11 @@ footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--linha);
 
 <header>
   <h1>Português Técnico Controlado</h1>
-  <p class="sub">Reescreve texto técnico em português do Brasil para que ele tenha uma leitura só.
-  Tira sujeito oculto, <code>-se</code> apassivador, modal que é obrigação e probabilidade ao mesmo
-  tempo, e escopo decidido por vírgula. Funciona em qualquer agente — escolha o seu abaixo.</p>
+  <p class="sub">O Português Técnico Controlado (PTC) é uma skill gratuita de agente de IA que
+  reescreve texto técnico em português do Brasil para que ele tenha uma leitura só. Tira sujeito
+  oculto, <code>-se</code> apassivador, modal que é obrigação e probabilidade ao mesmo tempo, e
+  escopo decidido por vírgula. São <a href="#regras">9 regras</a> inspiradas no ASD-STE100, 3 níveis
+  de rigor e modo bilíngue EN/PT. Funciona em 11 agentes; escolha o seu abaixo.</p>
   <div class="meta">
     <span class="tag">v1.3.0</span>
     <a href="https://github.com/kayquer/portugues-tecnico-controlado">
@@ -248,6 +400,50 @@ texto na segunda. Funciona igual, só não sobrevive à próxima conversa.</p>
 
 <p class="nota">O modo bilíngue EN/PT só existe na versão completa: o pipeline tem ordem obrigatória
 e não sobrevive ao corte.</p>
+
+<h2 id="antes-e-depois">Antes e depois</h2>
+<p>Um parágrafo de runbook no nível <code>estrito</code>. Cada trecho ambíguo é riscado e vira a
+forma com uma leitura só; no fim, a sequência vira passos numerados.</p>
+<img class="demo" src="assets/antes-depois.gif" width="960" height="480" loading="lazy"
+  alt="Animação: deve-se verificar os logs vira verifique os logs (PTC-1); Realize a validação da integridade vira Valide a integridade (PTC-4); o gerúndio garantindo que cada backup não passe de 1.5 GB vira o passo Confirme que cada backup ocupa no máximo 1,5 GB (PTC-2); o mesmo deve ser reportado vira informe o erro (PTC-1). Palavras por frase caem de 12,3 para 7,5.">
+<p class="nota">Mais três exemplos, com a tabela de cada violação, estão no
+<a href="https://github.com/kayquer/portugues-tecnico-controlado#antes-e-depois">README</a>.</p>
+
+<h2 id="regras">As 9 regras</h2>
+<p>PTC-1 a PTC-5 tratam de desambiguação; PTC-6 a PTC-8, de consistência; a PTC-9 corta ruído de
+texto gerado por IA.</p>
+<div class="rolagem">
+<table>
+  <tr><th scope="col">Regra</th><th scope="col">Nome</th><th scope="col">Resumo</th></tr>
+  <tr id="ptc-1"><th scope="row">PTC-1</th><td>Quem faz, aparece</td><td>Sujeito explícito. Sem <code>-se</code> apassivador, sem <code>o mesmo</code>, sem clítico de 3ª pessoa.</td></tr>
+  <tr id="ptc-2"><th scope="row">PTC-2</th><td>Uma proposição por frase, uma forma verbal</td><td>Imperativo para instrução, presente 3ª pessoa para comportamento. Sem gerúndio conector.</td></tr>
+  <tr id="ptc-3"><th scope="row">PTC-3</th><td>Modalidade e quantidade explícitas</td><td><code>deve</code> = obrigação. Probabilidade nunca por modal. Quantificador vago vira o número da fonte, ou <code>[a confirmar]</code>.</td></tr>
+  <tr id="ptc-4"><th scope="row">PTC-4</th><td>Verbo pleno, não verbo-suporte</td><td><code>realizar a validação</code> → <code>validar</code>.</td></tr>
+  <tr id="ptc-5"><th scope="row">PTC-5</th><td>Sintaxe plana</td><td>Adjetivo pós-nominal. Cadeia de <code>de</code> ≤ 2. Nada entre verbo e objeto.</td></tr>
+  <tr id="ptc-6"><th scope="row">PTC-6</th><td>Termos congelados, variante BR</td><td>Um conceito, um termo. Fixa o português brasileiro.</td></tr>
+  <tr id="ptc-7"><th scope="row">PTC-7</th><td>Formato de número, data e unidade</td><td>Vírgula decimal em PT. Datas em ISO 8601 nos dois idiomas.</td></tr>
+  <tr id="ptc-8"><th scope="row">PTC-8</th><td>Ortografia PT-BR vigente</td><td>Acordo de 1990, obrigatório no Brasil desde 2016-01-01.</td></tr>
+  <tr id="ptc-9"><th scope="row">PTC-9</th><td>Sem ruído de texto gerado</td><td>Sem <code>Claro!</code>, <code>Espero ter ajudado</code>, <code>Além disso</code> de enchimento, <code>robusto</code> sem critério, <code>estudos mostram</code> sem fonte.</td></tr>
+</table>
+</div>
+
+<h2 id="perguntas">Perguntas frequentes</h2>
+<div class="faq">
+<h3>O PTC é uma tradução do ASD-STE100 (Simplified Technical English)?</h3>
+<p>Não. As 9 regras foram escritas para o português. Metade das regras do STE fica vazia em português, e o maior problema do português, o sujeito nulo, não aparece no STE. Ver <a href="https://github.com/kayquer/portugues-tecnico-controlado#por-que-não-é-o-ste-traduzido">Por que não é o STE traduzido</a>.</p>
+<h3>Existe uma norma de português técnico simplificado?</h3>
+<p>Não. Não há "Simplified Technical Portuguese" da ASD, da ABNT nem da ABRAT. O PTC aplica o princípio da linguagem controlada ao português e não implementa uma norma.</p>
+<h3>Para que tipo de texto serve?</h3>
+<p>Runbook, procedimento, tutorial, documentação de sistema, comunicado interno e instrução para agente de IA. Não serve para texto criativo nem copy de marketing.</p>
+<h3>Em quais ferramentas funciona?</h3>
+<p>Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, Cursor, Gemini CLI, ChatGPT e Perplexity. A <a href="https://kayquer.github.io/portugues-tecnico-controlado/">página de instalação</a> tem o passo de cada uma.</p>
+<h3>Precisa instalar alguma dependência?</h3>
+<p>Não. A skill é Markdown: nenhum pacote, nenhuma outra skill, nenhuma chamada de rede. Python só entra no harness de testes.</p>
+<h3>Qual a diferença para o deai-text?</h3>
+<p>O PTC deixa texto técnico com uma leitura só. O <a href="https://github.com/kayquer/deai-text">deai-text</a> remove padrões de escrita de IA de qualquer texto. A PTC-9 adapta o catálogo do deai-text para texto técnico.</p>
+<h3>Qual a diferença para skills de STE em português, como a ste-pt e a dont-speak-alien?</h3>
+<p>Elas aplicam o STE, que é uma norma do inglês. A <a href="https://www.skillsdirectory.com/skills/ronnasayd-ste-pt">ste-pt</a> traduz o texto para o inglês, aplica a skill <code>ste</code> e traduz o resultado de volta. A <a href="https://clawhub.ai/mardemsean/dont-speak-alien">dont-speak-alien</a> reescreve o texto em STE e depois o traduz para o português. O PTC trabalha direto no português, com regras para problemas que o inglês não tem, como o sujeito oculto e o <code>-se</code> apassivador.</p>
+</div>
 
 <footer>
   MIT · <a href="https://github.com/kayquer/portugues-tecnico-controlado">kayquer/portugues-tecnico-controlado</a> ·

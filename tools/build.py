@@ -147,6 +147,133 @@ def monta_compacto(skill_corpo, refs):
     return re.sub(r"\n{3,}", "\n\n", texto).rstrip() + "\n"
 
 
+# A página de instalação mostra as 9 regras e o FAQ do README. Os dois moram
+# só no README; a página os copia no build, para não haver duas versões que
+# divergem na primeira edição feita à mão.
+PAGINA = "https://kayquer.github.io/portugues-tecnico-controlado/"
+TITULO_MAX, DESCRICAO_MAX = 60, 155
+
+
+def secao_readme(readme, titulo):
+    for t, bloco in secoes(readme):
+        if t == titulo:
+            return bloco
+    erro(f'README.md sem a seção "## {titulo}" — a página depende dela')
+
+
+def inline(md):
+    """Markdown de uma linha → HTML: só código, negrito e link, que é o que o README usa."""
+    h = md.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    h = re.sub(r"`([^`]+)`", r"<code>\1</code>", h)
+    h = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", h)
+    # Âncora do README (`#modo-bilíngue`) não existe na página: aponta para o README.
+    h = re.sub(r"\]\(#", f"]({ORIGEM}#", h)
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', h)
+
+
+def texto_puro(md):
+    """Para o JSON-LD. O código vira aspas: sem marca, `sem o mesmo` e `de de` ficam ambíguos."""
+    md = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
+    return re.sub(r"`([^`]+)`", "“\\1”", md.replace("**", ""))
+
+
+def md_llms(md):
+    """Para o llms.txt, que é Markdown: mantém código e link, tira só o negrito."""
+    return md.replace("**", "").replace("](#", f"]({ORIGEM}#")
+
+
+def regras_do_readme(readme):
+    """[(id, nome, resumo)] da primeira tabela de "## As 9 regras"."""
+    # Só a primeira tabela: a segunda, de exemplos, tem linhas no mesmo formato.
+    primeira = re.search(r"^\|.*?(?=\n\n)", secao_readme(readme, "As 9 regras"),
+                         re.MULTILINE | re.DOTALL)
+    if not primeira:
+        erro('"## As 9 regras" do README sem tabela')
+    linhas = re.findall(r"^\| \*\*(PTC-\d)\*\* \| ([^|]+) \| ([^|]+) \|$",
+                        primeira.group(0), re.MULTILINE)
+    if len(linhas) != 9:
+        erro(f"achei {len(linhas)} regras na tabela do README, esperava 9")
+    return [(i, n.strip(), r.strip()) for i, n, r in linhas]
+
+
+def faq_do_readme(readme):
+    """[(pergunta, resposta)] de "## Perguntas frequentes": pergunta em negrito, resposta na linha seguinte."""
+    pares = re.findall(r"^\*\*(.+\?)\*\*\n(.+)$",
+                       secao_readme(readme, "Perguntas frequentes"), re.MULTILINE)
+    if len(pares) < 3:
+        erro("FAQ do README com menos de 3 perguntas — o formato mudou?")
+    return pares
+
+
+def json_ld(versao, regras, faq):
+    import json
+    autor = {"@type": "Person", "@id": PAGINA + "#autor", "name": "Kayque Rotondo",
+             "url": "https://github.com/kayquer", "sameAs": ["https://github.com/kayquer"]}
+    grafo = [
+        {"@type": "SoftwareSourceCode", "@id": PAGINA + "#skill",
+         "name": "Português Técnico Controlado", "alternateName": "PTC",
+         "description": "Skill de agente de IA que reescreve texto técnico em português do "
+                        "Brasil para ter uma leitura só, com 9 regras inspiradas no ASD-STE100, "
+                        "3 níveis de rigor e modo bilíngue EN/PT.",
+         "url": PAGINA, "codeRepository": ORIGEM, "version": versao,
+         "programmingLanguage": "Markdown", "inLanguage": "pt-BR",
+         "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": True,
+         "keywords": "linguagem controlada, português técnico, redação técnica, ASD-STE100, "
+                     "Simplified Technical English, Claude Code, agent skill",
+         "isBasedOn": {"@type": "CreativeWork", "name": "ASD-STE100 Simplified Technical English",
+                       "url": "https://www.asd-ste100.org/"},
+         "author": {"@id": autor["@id"]}},
+        autor,
+        {"@type": "DefinedTermSet", "@id": PAGINA + "#regras", "name": "As 9 regras do PTC",
+         "hasDefinedTerm": [{"@type": "DefinedTerm", "termCode": i, "name": n,
+                             "description": texto_puro(r)} for i, n, r in regras]},
+        {"@type": "FAQPage", "@id": PAGINA + "#faq",
+         "mainEntity": [{"@type": "Question", "name": texto_puro(p),
+                         "acceptedAnswer": {"@type": "Answer", "text": texto_puro(r)}}
+                        for p, r in faq]},
+    ]
+    corpo = json.dumps({"@context": "https://schema.org", "@graph": grafo},
+                       ensure_ascii=False, indent=1)
+    return corpo.replace("</", "<\\/")
+
+
+def llms_txt(versao, regras, faq):
+    """llms.txt (llmstxt.org): o que é, fatos, regras e onde ler mais, em texto puro."""
+    linhas = [
+        "# Português Técnico Controlado (PTC)", "",
+        "> Skill gratuita de agente de IA que reescreve texto técnico em português do Brasil "
+        "para ter uma leitura só. 9 regras próprias inspiradas no ASD-STE100, 3 níveis de rigor "
+        "(estrito, descritivo, leve) e modo bilíngue EN/PT. Licença MIT.", "",
+        "## Fatos principais", "",
+        f"- Versão atual: {versao}",
+        "- Autor: Kayque Rotondo (https://github.com/kayquer)",
+        "- Não é tradução do ASD-STE100: as regras foram escritas para o português.",
+        "- Não há norma oficial de português técnico simplificado (ASD, ABNT ou ABRAT).",
+        "- Funciona em Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, "
+        "Cursor, Gemini CLI, ChatGPT e Perplexity.", "",
+        "## As 9 regras", "",
+        *[f"- {i}, {n}: {md_llms(r)}" for i, n, r in regras], "",
+        "## Perguntas frequentes", "",
+        *[f"- **{md_llms(p)}** {md_llms(r)}" for p, r in faq], "",
+        "## Links", "",
+        f"- [Página de instalação]({PAGINA})",
+        f"- [README com exemplos antes e depois]({ORIGEM}#readme)",
+        f"- [Versão completa da skill em um arquivo]({ORIGEM}/blob/main/dist/ptc-completo.md)",
+        f"- [Versão curta]({ORIGEM}/blob/main/dist/ptc-compacto.md)", "",
+    ]
+    return "\n".join(linhas)
+
+
+def confere_seo(html):
+    """Título e descrição cabem no que o Google mostra; acima disso o corte é dele, não nosso."""
+    titulo = re.search(r"<title>(.+?)</title>", html).group(1)
+    descricao = re.search(r'<meta name="description" content="([^"]+)"', html).group(1)
+    if len(titulo) > TITULO_MAX:
+        erro(f"<title> com {len(titulo)} caracteres (máximo {TITULO_MAX}): {titulo}")
+    if len(descricao) > DESCRICAO_MAX:
+        erro(f"meta description com {len(descricao)} caracteres (máximo {DESCRICAO_MAX})")
+
+
 def cabecalho(titulo, versao, subtitulo):
     return (
         f"# {titulo}\n\n"
@@ -215,16 +342,35 @@ def gerar():
                       "(Perplexity) ou instrução de sistema.") + compacto,
     }
 
+    readme = le("README.md")
+    regras, faq = regras_do_readme(readme), faq_do_readme(readme)
+
     modelo = le("tools/index.template.html")
-    for marca in ("{{COMPLETO}}", "{{COMPACTO}}", "{{VERSAO}}"):
+    for marca in ("{{COMPLETO}}", "{{COMPACTO}}", "{{VERSAO}}", "{{JSONLD}}", "{{REGRAS}}", "{{FAQ}}"):
         if marca not in modelo:
             erro(f"tools/index.template.html não tem o marcador {marca}")
     # `</script` fecharia o bloco text/plain que carrega os bundles na página.
     escapa = lambda t: t.replace("</script", "<\\/script")
-    saidas["docs/index.html"] = (modelo
-                                 .replace("{{COMPLETO}}", escapa(saidas["dist/ptc-completo.md"]))
-                                 .replace("{{COMPACTO}}", escapa(saidas["dist/ptc-compacto.md"]))
-                                 .replace("{{VERSAO}}", versao))
+    tabela = "\n".join(f'  <tr id="{i.lower()}"><th scope="row">{i}</th><td>{inline(n)}</td>'
+                       f"<td>{inline(r)}</td></tr>" for i, n, r in regras)
+    perguntas = "\n".join(f"<h3>{inline(p)}</h3>\n<p>{inline(r)}</p>" for p, r in faq)
+    html = (modelo
+            .replace("{{COMPLETO}}", escapa(saidas["dist/ptc-completo.md"]))
+            .replace("{{COMPACTO}}", escapa(saidas["dist/ptc-compacto.md"]))
+            .replace("{{JSONLD}}", json_ld(versao, regras, faq))
+            .replace("{{REGRAS}}", tabela)
+            .replace("{{FAQ}}", perguntas)
+            .replace("{{VERSAO}}", versao))
+    confere_seo(html)
+    saidas["docs/index.html"] = html
+    saidas["docs/llms.txt"] = llms_txt(versao, regras, faq)
+    # Sem <lastmod>: data do build mudaria o arquivo todo dia e o --verificar
+    # acusaria defasagem sem nada ter mudado.
+    saidas["docs/sitemap.xml"] = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{PAGINA}</loc></url>\n"
+        "</urlset>\n")
     return saidas
 
 

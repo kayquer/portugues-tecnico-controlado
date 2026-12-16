@@ -1,0 +1,40 @@
+# Português Técnico Controlado (PTC)
+
+> Skill gratuita de agente de IA que reescreve texto técnico em português do Brasil para ter uma leitura só. 9 regras próprias inspiradas no ASD-STE100, 3 níveis de rigor (estrito, descritivo, leve) e modo bilíngue EN/PT. Licença MIT.
+
+## Fatos principais
+
+- Versão atual: 1.3.0
+- Autor: Kayque Rotondo (https://github.com/kayquer)
+- Não é tradução do ASD-STE100: as regras foram escritas para o português.
+- Não há norma oficial de português técnico simplificado (ASD, ABNT ou ABRAT).
+- Funciona em Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, Cursor, Gemini CLI, ChatGPT e Perplexity.
+
+## As 9 regras
+
+- PTC-1, Quem faz, aparece: Sujeito explícito. Sem `-se` apassivador, sem `o mesmo`, sem clítico de 3ª pessoa.
+- PTC-2, Uma proposição por frase, uma forma verbal: Imperativo para instrução, presente 3ª pessoa para comportamento. Sem gerúndio conector.
+- PTC-3, Modalidade e quantidade explícitas: `deve` = obrigação. Probabilidade nunca por modal. Quantificador vago vira o número da fonte, ou `[a confirmar]`.
+- PTC-4, Verbo pleno, não verbo-suporte: `realizar a validação` → `validar`.
+- PTC-5, Sintaxe plana: Adjetivo pós-nominal. Cadeia de `de` ≤ 2. Nada entre verbo e objeto.
+- PTC-6, Termos congelados, variante BR: Um conceito, um termo. Fixa o português brasileiro.
+- PTC-7, Formato de número, data e unidade: Vírgula decimal em PT. Datas em ISO 8601 nos dois idiomas.
+- PTC-8, Ortografia PT-BR vigente: Acordo de 1990, obrigatório no Brasil desde 2016-01-01.
+- PTC-9, Sem ruído de texto gerado: Sem `Claro!`, `Espero ter ajudado`, `Além disso` de enchimento, `robusto` sem critério, `estudos mostram` sem fonte.
+
+## Perguntas frequentes
+
+- **O PTC é uma tradução do ASD-STE100 (Simplified Technical English)?** Não. As 9 regras foram escritas para o português. Metade das regras do STE fica vazia em português, e o maior problema do português, o sujeito nulo, não aparece no STE. Ver [Por que não é o STE traduzido](https://github.com/kayquer/portugues-tecnico-controlado#por-que-não-é-o-ste-traduzido).
+- **Existe uma norma de português técnico simplificado?** Não. Não há "Simplified Technical Portuguese" da ASD, da ABNT nem da ABRAT. O PTC aplica o princípio da linguagem controlada ao português e não implementa uma norma.
+- **Para que tipo de texto serve?** Runbook, procedimento, tutorial, documentação de sistema, comunicado interno e instrução para agente de IA. Não serve para texto criativo nem copy de marketing.
+- **Em quais ferramentas funciona?** Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, Cursor, Gemini CLI, ChatGPT e Perplexity. A [página de instalação](https://kayquer.github.io/portugues-tecnico-controlado/) tem o passo de cada uma.
+- **Precisa instalar alguma dependência?** Não. A skill é Markdown: nenhum pacote, nenhuma outra skill, nenhuma chamada de rede. Python só entra no harness de testes.
+- **Qual a diferença para o deai-text?** O PTC deixa texto técnico com uma leitura só. O [deai-text](https://github.com/kayquer/deai-text) remove padrões de escrita de IA de qualquer texto. A PTC-9 adapta o catálogo do deai-text para texto técnico.
+- **Qual a diferença para skills de STE em português, como a ste-pt e a dont-speak-alien?** Elas aplicam o STE, que é uma norma do inglês. A [ste-pt](https://www.skillsdirectory.com/skills/ronnasayd-ste-pt) traduz o texto para o inglês, aplica a skill `ste` e traduz o resultado de volta. A [dont-speak-alien](https://clawhub.ai/mardemsean/dont-speak-alien) reescreve o texto em STE e depois o traduz para o português. O PTC trabalha direto no português, com regras para problemas que o inglês não tem, como o sujeito oculto e o `-se` apassivador.
+
+## Links
+
+- [Página de instalação](https://kayquer.github.io/portugues-tecnico-controlado/)
+- [README com exemplos antes e depois](https://github.com/kayquer/portugues-tecnico-controlado#readme)
+- [Versão completa da skill em um arquivo](https://github.com/kayquer/portugues-tecnico-controlado/blob/main/dist/ptc-completo.md)
+- [Versão curta](https://github.com/kayquer/portugues-tecnico-controlado/blob/main/dist/ptc-compacto.md)

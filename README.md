@@ -29,6 +29,10 @@ Em Claude Code, Codex, Copilot CLI, OpenCode, OpenClaw e Hermes, como skill: ver
 
 ## Antes e depois
 
+<p align="center">
+  <img src="docs/assets/antes-depois.gif" width="100%" alt="Animação: uma folha com o parágrafo de runbook do exemplo 1. Quatro trechos são riscados um a um e, no mesmo lugar, viram o texto corrigido, destacado em verde, enquanto a regra ganha um ✓ ao lado: PTC-1, deve-se verificar os logs vira verifique os logs; PTC-4, Realize a validação da integridade vira Valide a integridade; PTC-2, o gerúndio vira a frase Confirme que cada backup ocupa no máximo 1,5 GB; PTC-1, o mesmo deve ser reportado vira informe o erro. Depois a folha mostra o texto final em quatro passos numerados, com 12,3 → 7,5 palavras por frase e Flesch-PT 74,0 → 80,5.">
+</p>
+
 ### 1. Runbook, nível `estrito`
 
 Entrada:
@@ -208,7 +212,7 @@ As regras são Markdown puro e não dependem do Claude Code. O que depende dele 
 
 O modo bilíngue EN/PT só existe na versão completa: o pipeline tem ordem obrigatória e não sobrevive ao corte.
 
-`dist/` e `docs/index.html` são gerados por `tools/build.py` — não edite à mão. `./init.sh` recusa rodar a suite completa se estiverem defasados.
+`dist/`, `docs/index.html`, `docs/llms.txt` e `docs/sitemap.xml` são gerados por `tools/build.py` — não edite à mão. `./init.sh` recusa rodar a suite completa se estiverem defasados.
 
 ## Uso
 
@@ -365,6 +369,7 @@ portugues-tecnico-controlado/
 ├── plugin.json                     # manifesto Agent Plugins v1: Hermes
 ├── dist/                           # versões portáteis, geradas — não edite à mão
 ├── docs/index.html                 # página de instalação, gerada — não edite à mão
+├── docs/llms.txt, sitemap.xml      # resumo para LLMs e sitemap, gerados
 ├── tools/build.py                  # gera dist/ e docs/ a partir da skill
 ├── tests/                          # harness de regressão
 ├── loops/                          # goal loops e estado entre sessões
@@ -483,13 +488,16 @@ Não. Não há "Simplified Technical Portuguese" da ASD, da ABNT nem da ABRAT. O
 Runbook, procedimento, tutorial, documentação de sistema, comunicado interno e instrução para agente de IA. Não serve para texto criativo nem copy de marketing.
 
 **Em quais ferramentas funciona?**
-Claude Code, Claude.ai, Cursor, Codex, Gemini CLI, ChatGPT e Perplexity. A [página de instalação](https://kayquer.github.io/portugues-tecnico-controlado/) tem o passo de cada uma.
+Claude Code, Claude.ai, Codex, Copilot CLI, OpenCode, OpenClaw, Hermes, Cursor, Gemini CLI, ChatGPT e Perplexity. A [página de instalação](https://kayquer.github.io/portugues-tecnico-controlado/) tem o passo de cada uma.
 
 **Precisa instalar alguma dependência?**
 Não. A skill é Markdown: nenhum pacote, nenhuma outra skill, nenhuma chamada de rede. Python só entra no harness de testes.
 
 **Qual a diferença para o deai-text?**
 O PTC deixa texto técnico com uma leitura só. O [deai-text](https://github.com/kayquer/deai-text) remove padrões de escrita de IA de qualquer texto. A PTC-9 adapta o catálogo do deai-text para texto técnico.
+
+**Qual a diferença para skills de STE em português, como a ste-pt e a dont-speak-alien?**
+Elas aplicam o STE, que é uma norma do inglês. A [ste-pt](https://www.skillsdirectory.com/skills/ronnasayd-ste-pt) traduz o texto para o inglês, aplica a skill `ste` e traduz o resultado de volta. A [dont-speak-alien](https://clawhub.ai/mardemsean/dont-speak-alien) reescreve o texto em STE e depois o traduz para o português. O PTC trabalha direto no português, com regras para problemas que o inglês não tem, como o sujeito oculto e o `-se` apassivador.
 
 ---
 

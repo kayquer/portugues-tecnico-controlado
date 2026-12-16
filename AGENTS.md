@@ -66,7 +66,7 @@ Se a mudança toca mais de uma regra, quebre em sessões e rode `./init.sh` entr
 | Numeração `PTC-N` | Os casos de teste referenciam por número. Renumerar quebra todos de uma vez. |
 | Tabela de níveis | PTC-1, PTC-7 e PTC-8 são obrigatórias nos três níveis. Relaxar qualquer uma em `leve` desmonta o desenho — ortografia errada não fica menos errada em texto informal. |
 | Seção "O que NÃO é erro" (`ortografia-ptbr.md`) | É o que impede a skill de virar corretor que conserta português correto. |
-| `dist/` e `docs/index.html` | São **gerados**. Edite `SKILL.md`/`references/` e rode `tools/build.py`. Editar o destino é a mesma classe de erro de corrigir um `❌`: some no próximo build, sem aviso. |
+| `dist/`, `docs/index.html`, `docs/llms.txt` e `docs/sitemap.xml` | São **gerados**. Edite `SKILL.md`/`references/` (ou, para as regras e o FAQ da página, o `README.md`) e rode `tools/build.py`. Editar o destino é a mesma classe de erro de corrigir um `❌`: some no próximo build, sem aviso. |
 | `flesch-min` / `pal-frase-max` já calibrados | O número saiu de 5 medições registradas em `loop-state.md`. Afrouxar para "fazer o teste passar" é desligar o gate sem removê-lo — e a próxima sessão acha que ele ainda gateia. |
 | A versão pinada em `requirements.txt` | Cada limiar é calibrado sobre a silabação do Pyphen daquela versão do textstat. Um bump menor move `syllable_count` e invalida todo limiar medido, em silêncio. |
 
@@ -78,6 +78,12 @@ consertos que o bundle achatado exige, e que é o que o script existe para fazer
 frontmatter YAML e reescrever `references/X.md` para o título da seção correspondente — no
 arquivo único esses caminhos apontam para nada. O compacto leva o `SKILL.md`, as duas
 `references/regras-*.md` e três tabelas do léxico, sem os exemplos.
+
+A página, o `docs/llms.txt` e o JSON-LD também levam a tabela das 9 regras e o FAQ, lidos do
+`README.md` (seções "As 9 regras" e "Perguntas frequentes"). O README é a fonte: mude lá e
+rode o build. O FAQ precisa manter o formato pergunta em negrito numa linha e resposta na
+linha seguinte, e o build morre se a tabela não tiver 9 regras. Ele também morre se o `<title>`
+passar de 60 caracteres ou a meta description passar de 155.
 
 Até a v1.2 o `SKILL.md` abria com um comentário HTML avisando quem edita para não corrigir os
 `❌`. Ele saiu na v1.3: o modelo lia o aviso a cada invocação, e scanners de segurança de skill
@@ -366,6 +372,9 @@ tools/
   index.template.html     # molde da página de instalação (aqui é onde se edita)
 dist/                     # GERADO: bundles para agentes fora do Claude Code
 docs/index.html           # GERADO: página de instalação (GitHub Pages)
+docs/llms.txt, sitemap.xml # GERADOS: resumo para LLMs e sitemap da página
+docs/assets/              # imagens do README e da página (hero, GIF antes/depois)
+CITATION.cff              # como citar; sem versão de propósito (ver teste_versao_unica)
 init.sh                   # checa pré-requisitos e roda o verify
 requirements.txt          # textstat — só o harness; instalar a skill não precisa de nada
 AGENTS.md                 # este arquivo
